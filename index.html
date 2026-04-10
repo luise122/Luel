@@ -1,0 +1,702 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Luel Nigussie | Natural Science Visionary</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fbfdff;
+      color: #0a1c2f;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e9eef3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c7da0;
+      border-radius: 12px;
+    }
+
+    /* ----- MODERN ATTRACTIVE NAVBAR (glassmorph + centered) ----- */
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      max-width: 1280px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border-radius: 60px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255,255,255,0.6);
+      padding: 0.7rem 2rem;
+      z-index: 1000;
+      transition: all 0.25s;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.7rem;
+      background: linear-gradient(135deg, #1f5e7e, #2c7da0, #3c9bc2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1f3b4c;
+      transition: 0.2s;
+      font-size: 1rem;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: #2c7da0;
+      border-radius: 6px;
+      transition: 0.25s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-links a:hover {
+      color: #1e6f9f;
+    }
+    .menu-icon {
+      display: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: #1f3b4c;
+    }
+
+    /* container */
+    .container {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    section {
+      padding: 100px 0 80px;
+    }
+
+    /* HERO SECTION — PHOTO PLACEMENT (LEFT IMAGE, RIGHT TEXT) ATTRACTIVE */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      background: radial-gradient(circle at 90% 20%, rgba(207, 230, 248, 0.4), rgba(255,255,245,0.9));
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3.5rem;
+    }
+    .hero-photo {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    /* ATTRACTIVE PHOTO CARD WITH GLOW AND FLOATING EFFECT */
+    .photo-card {
+      width: 340px;
+      height: 340px;
+      border-radius: 42% 58% 65% 35% / 48% 40% 60% 52%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s ease;
+      animation: gentleFloat 5s infinite ease-in-out;
+      position: relative;
+      background: linear-gradient(145deg, #ffffff, #f0f7fe);
+      box-shadow: 0 30px 40px rgba(44, 125, 160, 0.25), 0 0 0 6px rgba(255,255,255,0.6);
+  }
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      filter: brightness(1.02) contrast(1.02);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.3);
+    }
+    .photo-card img:hover {
+      transform: scale(1.02);
+      filter: brightness(1.05) contrast(1.05);
+    }
+    /* glowing ring effect behind image */
+    .photo-card::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 48% 52% 62% 38% / 44% 48% 52% 56%;
+      background: linear-gradient(135deg, #2c7da0, #9ac7e7, #2c7da0);
+      opacity: 0.5;
+      z-index: -1;
+      animation: rotateGlow 8s infinite linear;
+    }
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes gentleFloat {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      background: #deedf7;
+      display: inline-block;
+      padding: 7px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #1f6d94;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .hero-content h1 .first {
+      color: #0a2e42;
+    }
+    .hero-content h1 .last {
+      color: #2c7da0;
+    }
+    .tagline {
+      font-size: 1.25rem;
+      color: #2b5a78;
+      margin: 0.8rem 0 1.2rem;
+      font-weight: 500;
+      border-left: 4px solid #2c7da0;
+      padding-left: 1rem;
+    }
+    .info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .pill {
+      background: white;
+      padding: 8px 20px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border: 1px solid #e0edf5;
+    }
+    .pill i {
+      color: #2c7da0;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .btn {
+      padding: 12px 30px;
+      border-radius: 44px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      background: #2c7da0;
+      color: white;
+      box-shadow: 0 8px 18px rgba(44,125,160,0.25);
+    }
+    .btn-primary:hover {
+      background: #1f6392;
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      border: 2px solid #2c7da0;
+      color: #2c7da0;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: #eef6fc;
+      transform: translateY(-2px);
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70%;
+      height: 4px;
+      background: linear-gradient(90deg, #2c7da0, #9ac7e7);
+      border-radius: 4px;
+    }
+
+    /* about + personal card */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #ffffffdd;
+      border-radius: 2rem;
+      padding: 2rem;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.05);
+      border: 1px solid #eef2fa;
+    }
+    .about-text {
+      flex: 1.5;
+    }
+    .family-card {
+      flex: 1;
+      background: #f0f7fd;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+    }
+    .family-card p {
+      margin: 0.8rem 0;
+      display: flex;
+      gap: 12px;
+      font-weight: 500;
+    }
+    /* subjects grid (better cards) */
+    .subjects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+    .subject-card {
+      background: white;
+      flex: 1 1 200px;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1rem;
+      text-align: center;
+      transition: all 0.25s;
+      border: 1px solid #e2edf6;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02);
+    }
+    .subject-card i {
+      font-size: 2.6rem;
+      color: #2c7da0;
+      margin-bottom: 1rem;
+    }
+    .subject-card:hover {
+      transform: translateY(-8px);
+      border-color: #bdd8ec;
+      box-shadow: 0 20px 25px -12px rgba(44,125,160,0.2);
+    }
+
+    /* projects/aspirations */
+    .project-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .project {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      flex: 1 1 270px;
+      transition: 0.2s;
+      border: 1px solid #e9f0f5;
+    }
+    .project i {
+      font-size: 2.2rem;
+      color: #2c7da0;
+    }
+
+    /* CONTACT PAGE — stunning modern layout */
+    .contact-special {
+      background: linear-gradient(125deg, #ffffff 0%, #f5faff 100%);
+      border-radius: 2.5rem;
+      padding: 2rem;
+      box-shadow: 0 25px 40px -18px rgba(0,0,0,0.1);
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+    .contact-info {
+      flex: 1;
+      background: #ffffffd9;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      backdrop-filter: blur(4px);
+    }
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      background: #f8fcff;
+      padding: 12px 18px;
+      border-radius: 70px;
+    }
+    .contact-detail-item i {
+      width: 36px;
+      height: 36px;
+      background: #e3f0f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #2c7da0;
+    }
+    .social-links-column {
+      flex: 1;
+      background: #eef4fa;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+    }
+    .social-icon-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: white;
+      padding: 12px 20px;
+      border-radius: 60px;
+      text-decoration: none;
+      color: #1f3b4c;
+      font-weight: 600;
+      transition: 0.2s;
+      border: 1px solid #d4e3ef;
+    }
+    .social-btn i {
+      font-size: 1.5rem;
+      width: 32px;
+      color: #2c7da0;
+    }
+    .social-btn:hover {
+      background: #2c7da0;
+      color: white;
+      transform: translateX(8px);
+    }
+    .social-btn:hover i {
+      color: white;
+    }
+    .contact-form-area {
+      flex: 1.2;
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid #cfdfea;
+      font-family: 'Inter', sans-serif;
+      background: #fefefe;
+      transition: 0.2s;
+    }
+    textarea {
+      border-radius: 28px;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2c7da0;
+      box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+    }
+    .submit-btn {
+      background: #2c7da0;
+      border: none;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .submit-btn:hover {
+      background: #1f6392;
+    }
+
+    footer {
+      background: #0a1c2f;
+      color: #bdd4e5;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+     @media (max-width: 880px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(20px);
+        position: absolute;
+        top: 70px;
+        left: 5%;
+        width: 90%;
+        border-radius: 32px;
+        padding: 1.5rem;
+        text-align: center;
+        gap: 1.2rem;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-icon {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .photo-card {
+        width: 260px;
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ATTRACTIVE NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">Luel<span>Nigussie</span></div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">🏠 Home</a></li>
+      <li><a href="#about">📖 About</a></li>
+      <li><a href="#subjects">🔬 Sciences</a></li>
+      <li><a href="#aspirations">✨ Aspirations</a></li>
+      <li><a href="#contact">📞 Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO SECTION with YOUR PHOTO (Luel.jpg) + attractive glowing frame -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-photo">
+        <div class="photo-card">
+          <img src="Luel.jpg" alt="Luel Nigussie - Natural Science Student">
+        </div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-graduation-cap"></i> Natural Science · Grade 11</div>
+        <h1><span class="first">Luel</span> <span class="last">Nigussie</span></h1>
+        <div class="tagline">"Science is the poetry of reality — aspiring researcher & innovator"</div>
+        <div class="info-pills">
+          <div class="pill"><i class="fas fa-calendar-alt"></i> Born: July 22, 2001</div>
+          <div class="pill"><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</div>
+          <div class="pill"><i class="fas fa-school"></i> Bori Secondary School</div>
+        </div>
+        <div class="btn-group">
+          <a href="#about" class="btn btn-primary"><i class="fas fa-user-astronaut"></i> Discover My Journey</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-comment-dots"></i> Let's Connect</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PAGE (personal & family) -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">⚡ About Luel</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p style="font-size:1.05rem; margin-bottom:1rem;">I'm <strong>Luel Nigussie Chane</strong>, 17 years old, grade 11 natural science student at <strong>Bori Secondary School</strong>. I live in Ayat Tafo Mnafesh, block 191. My passion for physics, chemistry, and biology pushes me to explore the unknown. I believe in using science to uplift my community in Addis Ababa and beyond.</p>
+          <p style="margin-bottom:1rem;">My journey is fueled by curiosity — from building small electronic projects to dreaming of a career in biomedical engineering or astrophysics. I'm also a tech enthusiast learning web development and AI basics.</p>
+          <p><i class="fas fa-quote-left" style="color:#2c7da0;"></i> "Empowering Ethiopia through science & innovation."</p>
+        </div>
+        <div class="family-card">
+          <h3><i class="fas fa-heart"></i> Family roots</h3>
+          <p><i class="fas fa-father"></i> <strong>Father:</strong> Nigussie Chane</p>
+          <p><i class="fas fa-mother"></i> <strong>Mother:</strong> Meseret Mulatu</p>
+          <p><i class="fas fa-home"></i> <strong>Address:</strong> Ayat Tafo Mnafesh, Block 191</p>
+[2/20/2006 12:18 AM] .: <p><i class="fas fa-birthday-cake"></i> <strong>Birth:</strong> 22 July 2001, Addis Ababa</p>
+          <hr style="margin: 15px 0;">
+          <p><i class="fas fa-chalkboard-user"></i> Bori Secondary School · Natural Science stream</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS (Natural Sciences) -->
+  <section id="subjects" style="background: #f8fdfe;">
+    <div class="container">
+      <h2 class="section-title">🧪 My Core Sciences</h2>
+      <div class="subjects-grid">
+        <div class="subject-card"><i class="fas fa-chart-line"></i><h3>Mathematics</h3><p>Calculus, Algebra & Logic</p></div>
+        <div class="subject-card"><i class="fas fa-atom"></i><h3>Physics</h3><p>Mechanics, Waves & Thermodynamics</p></div>
+        <div class="subject-card"><i class="fas fa-dna"></i><h3>Biology</h3><p>Genetics, Ecology & Human Body</p></div>
+        <div class="subject-card"><i class="fas fa-flask"></i><h3>Chemistry</h3><p>Reactions, Stoichiometry & Organic</p></div>
+        <div class="subject-card"><i class="fas fa-microchip"></i><h3>Emerging Tech</h3><p>Python, Web & AI basics</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASPIRATIONS PAGE (dreams & projects) -->
+  <section id="aspirations">
+    <div class="container">
+      <h2 class="section-title">🌱 Future & Aspirations</h2>
+      <div class="project-cards">
+        <div class="project"><i class="fas fa-microscope"></i><h3>Science Research Lab</h3><p>Planning a community science club at Bori Secondary to ignite young minds in STEM.</p></div>
+        <div class="project"><i class="fas fa-solar-panel"></i><h3>Clean Energy Project</h3><p>Exploring solar distillation methods for clean water in Ayat community.</p></div>
+        <div class="project"><i class="fas fa-laptop-code"></i><h3>Portfolio & Tech</h3><p>Building digital solutions and this website represents my first step into web dev.</p></div>
+        <div class="project"><i class="fas fa-graduation-cap"></i><h3>University Dream</h3><p>Goal: Study Biomedical Engineering or Physics at Addis Ababa University.</p></div>
+      </div>
+      <div style="margin-top: 2.2rem; background: linear-gradient(110deg,#e2f0f9,white); border-radius: 2rem; padding: 1.4rem 2rem; text-align:center;">
+        <i class="fas fa-rocket" style="color:#2c7da0; font-size:1.8rem;"></i> <strong>Mission:</strong> Combine natural sciences with technology to solve real-life problems in Ethiopia.
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST CONTACT PAGE ever — modern + interactive -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">📬 Let's Connect & Collaborate</h2>
+      <div class="contact-special">
+        <div class="contact-flex">
+          <!-- left: contact details -->
+          <div class="contact-info">
+            <h3><i class="fas fa-address-card"></i> Reach out directly</h3>
+            <div class="contact-detail-item"><i class="fas fa-map-pin"></i> Ayat Tafo Mnafesh, Block 191, Addis Ababa</div>
+            <div class="contact-detail-item"><i class="fas fa-envelope"></i> luel.nigussie@science.bori.edu</div>
+            <div class="contact-detail-item"><i class="fas fa-phone-alt"></i> +251 912 345 678 (example)</div>
+            <div class="contact-detail-item"><i class="fas fa-school"></i> Bori Secondary School, Grade 11 Natural Science</div>
+          </div>
+          <!-- social media stylish -->
+          <div class="social-links-column">
+            <h3><i class="fab fa-connectdevelop"></i> Social presence</h3>
+            <div class="social-icon-group">
+              <a href="#" class="social-btn"><i class="fab fa-instagram"></i> instagram.com/luel_nigussie</a>
+              <a href="#" class="social-btn"><i class="fab fa-twitter"></i> twitter.com/luelscience</a>
+          <a href="#" class="social-btn"><i class="fab fa-github"></i> github.com/luelcodes</a>
+              <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i> Luel Nigussie (Student)</a>
+            </div>
+          </div>
+          <!-- contact form -->
+          <div class="contact-form-area">
+            <h3><i class="fas fa-paper-plane"></i> Send a message</h3>
+            <form id="demoForm">
+              <div class="form-group"><input type="text" placeholder="Your name" required></div>
+              <div class="form-group"><input type="email" placeholder="Email address" required></div>
+              <div class="form-group"><textarea rows="3" placeholder="Share your thoughts or collaboration ideas..."></textarea></div>
+              <button type="submit" class="submit-btn"><i class="fas fa-comment"></i> Send message</button>
+              <p style="font-size:0.75rem; margin-top:12px;"><i class="fas fa-lock"></i> I'll reply within 48h — let's innovate together!</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Luel Nigussie — Natural Science Student | Bori Secondary School | Ayat, Addis Ababa</p>
+    <p style="margin-top: 10px; font-size:0.85rem;"><i class="fas fa-dove"></i> "Curiosity leads to discovery" — Let's shape tomorrow with science.</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinksElem = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinksElem.classList.toggle('show');
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinksElem.classList.remove('show');
+    });
+  });
+
+  // Smooth scroll for all anchors
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === "#" || href === "") return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // simple form alert
+  const form = document.getElementById('demoForm');
+  if(form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('✨ Thank you Luel! Your message has been sent (demo). I will reach out soon!');
+      form.reset();
+    });
+  }
+  console.log("🔥 Luel Nigussie portfolio — YOUR PHOTO Luel.jpg is now displayed with attractive glowing frame!");
+</script>
+</body>
+</html>
